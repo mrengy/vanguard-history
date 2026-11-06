@@ -1,4 +1,4 @@
-Documenting the history of the Santa Clara Vanguard through stories. Will be launched at [history.scvanguard.org](https://history.scvanguard.org) (currently just a material upload form lives there as a first phase). See [Vanguard Historical Society](scvanguard.org/historical-society/) for background behind this project.
+Documenting the history of the Santa Clara Vanguard through stories. Live at [history.scvanguard.org](https://history.scvanguard.org). See [Vanguard Historical Society](scvanguard.org/historical-society/) for background behind this project.
 
 Built on WordPress.
 
