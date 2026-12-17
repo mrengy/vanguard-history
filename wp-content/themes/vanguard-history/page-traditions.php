@@ -24,29 +24,7 @@ get_header();
 			// display page content
 			get_template_part('template-parts/content', 'page');
 
-			// display children
-			$args = array(
-				'post_parent' => get_the_ID(),
-				'posts_per_page' => -1,
-				'order'          => 'ASC',
-				'post_status'    => null,
-				'post_type'		 => 'page'
-			);
-
-			$children = get_children( $args );
-
-			if ( $children ) {
-				foreach ( $children as $child ) {
-					echo '<h2 class="wp-block-heading">
-							<a href="'.$child -> guid.'">'
-								.$child -> post_title.
-							'</a>
-						</h2>
-						<p class="wp-block-paragraph">'
-							.$child -> post_excerpt.
-						'</p>';
-				}
-			}
+			vanguard_history_show_children();
 
 			// If comments are open or we have at least one comment, load up the comment template.
 			/*
