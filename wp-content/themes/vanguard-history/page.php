@@ -38,7 +38,7 @@ get_header();
 			if ( $children ) {
 				foreach ( $children as $child ) {
 					echo '
-						<a href="'.$child -> $guid.'">
+						<a href="'.$child -> guid.'">
 							<h2 class="wp-block-heading">'
 								.$child -> post_title.
 							'<h2>
