@@ -997,3 +997,5 @@ function vanguard_history_populate_thumbnails($media_query)
 
 	return $thumbnails;
 }
+
+add_post_type_support( 'page', 'excerpt' );

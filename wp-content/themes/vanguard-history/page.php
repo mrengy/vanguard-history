@@ -34,19 +34,18 @@ get_header();
 			);
 
 			$children = get_children( $args );
+			//print_r($children);
 
 			if ( $children ) {
 				foreach ( $children as $child ) {
-					echo '
-						<a href="'.$child -> guid.'">
+					echo '<a href="'.$child -> guid.'">
 							<h2 class="wp-block-heading">'
 								.$child -> post_title.
-							'<h2>
+							'</h2>
 						</a>
 						<p class="wp-block-paragraph">'
 							.$child -> post_excerpt.
-						'</p>
-					';
+						'</p>';
 				}
 			}
 
