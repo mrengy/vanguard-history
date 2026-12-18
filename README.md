@@ -196,7 +196,7 @@ Trying a new plugin? We want to ensure that team members are using the same plug
 
 ## branching
 
-There are many ways to use Git branches. Here, we will use an approach of <a href="https://gist.github.com/vlandham/3b2b79c40bc7353ae95a">feature branches and pull requests</a>. In that tutorial, replace "master" with "main". For the most part, we will not be committing directly on the "main" branch, but on a branch specific to the feature or issue you are working on. New branches will be created automatically when a GitHub issue is assigned. You probably won’t need to create your own branches, but you can if you like.
+There are many ways to use Git branches. Here, we will use an approach of <a href="https://gist.github.com/vlandham/3b2b79c40bc7353ae95a">feature branches and pull requests</a>. In that tutorial, replace "master" with "main". For the most part, we will not be committing directly on the "main" branch, but on a branch specific to the feature or issue you are working on. New branches will be created automatically when a GitHub issue is assigned. You can also create a new branch manually from Github.
 
 ## To get updates from other team members
 
@@ -217,22 +217,31 @@ See [these basics](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html
 
 # Site administration on servers
 
-The site administrator (Mike Eng) will merge pull requests and deploy changes to the servers (development, stage, and production).
-
 For the development and stage sites, you'll need to log into WordPress to view anything. Use the "forgot password" functionality or ask the site administrator (Mike Eng) if you have trouble logging in.
 
 1. Development site: https://historyscv-dev.dreamhosters.com
 1. Stage site: https://historyscv-stage.dreamhosters.com
 
-After deploying to a server, the administrator will [connect to the server using SSH](https://wpengine.com/support/ssh-gateway/), and run `php composer.phar update` there to update plugins to match what is specified in composer.json.
+Each of the servers (dev, stage, production) has a copy of this Github repository on it - that is, it has the repository cloned. 
+
+Once you've ]pushed](https://github.com/git-guides/git-push) changes from your local environment to github, you'll need to [connect to the server using SSH](https://www.wikihow.com/Use-SSH) and [pull](https://github.com/git-guides/git-pull) from the server, in order to deploy those changes to the server. 
+
+It's recommended to work on a branch specific to the issue you're working on (that is, not the `main` branch), so you may need to [check out](https://git-scm.com/docs/git-checkout) the branch you're working on.
+
+Once you've verified that the branch is working correctly, [create a pull request in github](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request) and either have someone else review and merge it or [merge it](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request) yourself if needed. 
+
+Once you've merged the pull request, [check out](https://git-scm.com/docs/git-checkout) `main` and [pull](https://github.com/git-guides/git-pull) again. This completes the deployment on a server.
+
+After deploying, in the SSH session, run `php composer.phar update` there to update WordPress plugins to match what is specified in composer.json.
+
+## SSH credentials
+
+For the SSH username and password, See Basecamp > History Website project > Docs & Files > History Website - live site resources and account passwords
 
 # Core team
 
 1. [Mike Eng](https://github.com/mrengy)
-1. Adam Noyce
-1. Christina Mavroudis
-1. [Shekhar Khedekar](https://github.com/shekharkhedekar)
-1. Shannon Stamm McGhee
+1. others coming soon
 
 ```
 
