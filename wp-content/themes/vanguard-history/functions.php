@@ -997,3 +997,32 @@ function vanguard_history_populate_thumbnails($media_query)
 
 	return $thumbnails;
 }
+
+add_post_type_support( 'page', 'excerpt' );
+
+function vanguard_history_show_children(){
+	// display children of a page, with links. Use within the loop.
+	$args = array(
+		'post_parent' => get_the_ID(),
+		'posts_per_page' => -1,
+		'order'          => 'ASC',
+		'orderby'		 => 'title',
+		'post_status'    => null,
+		'post_type'		 => 'page'
+	);
+
+	$children = get_children( $args );
+
+	if ( $children ) {
+		foreach ( $children as $child ) {
+			echo '<h2 class="wp-block-heading">
+					<a href="'.$child -> guid.'">'
+						.$child -> post_title.
+					'</a>
+				</h2>
+				<p class="wp-block-paragraph">'
+					.$child -> post_excerpt.
+				'</p>';
+		}
+	}
+}
