@@ -224,7 +224,7 @@ For the development and stage sites, you'll need to log into WordPress to view a
 
 Each of the servers (dev, stage, production) has a copy of this Github repository on it - that is, it has the repository cloned. 
 
-Once you've ]pushed](https://github.com/git-guides/git-push) changes from your local environment to github, you'll need to [connect to the server using SSH](https://www.wikihow.com/Use-SSH) and [pull](https://github.com/git-guides/git-pull) from the server, in order to deploy those changes to the server. 
+Once you've [pushed](https://github.com/git-guides/git-push) changes from your local environment to github, you'll need to [connect to the server using SSH](https://www.wikihow.com/Use-SSH) and [pull](https://github.com/git-guides/git-pull) from the server, in order to deploy those changes to the server. 
 
 It's recommended to work on a branch specific to the issue you're working on (that is, not the `main` branch), so you may need to [check out](https://git-scm.com/docs/git-checkout) the branch you're working on.
 
