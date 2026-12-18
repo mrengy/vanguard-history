@@ -217,22 +217,23 @@ See [these basics](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html
 
 # Site administration on servers
 
-The site administrator (Mike Eng) will merge pull requests and deploy changes to the servers (development, stage, and production).
-
 For the development and stage sites, you'll need to log into WordPress to view anything. Use the "forgot password" functionality or ask the site administrator (Mike Eng) if you have trouble logging in.
 
 1. Development site: https://historyscv-dev.dreamhosters.com
 1. Stage site: https://historyscv-stage.dreamhosters.com
 
-After deploying to a server, the administrator will [connect to the server using SSH](https://wpengine.com/support/ssh-gateway/), and run `php composer.phar update` there to update plugins to match what is specified in composer.json.
+Each of the servers (dev, stage, production) has a copy of this Github repository on it - that is, it has the repository cloned. 
+
+Once you've ]pushed](https://github.com/git-guides/git-push) changes from your local environment to github, you'll need to [connect to the server using SSH](https://www.wikihow.com/Use-SSH) and [pull](https://github.com/git-guides/git-pull) from the server, in order to deploy those changes to the server. If you're deploying changes on a certain branch, you may need to change the branch on the server you're working on.
+
+After deploying to a server, in the SSH session, run `php composer.phar update` there to update plugins to match what is specified in composer.json.
+
+For the SSH username and password, See Basecamp > History Website project > Docs & Files > History Website - live site resources and account passwords
 
 # Core team
 
 1. [Mike Eng](https://github.com/mrengy)
-1. Adam Noyce
-1. Christina Mavroudis
-1. [Shekhar Khedekar](https://github.com/shekharkhedekar)
-1. Shannon Stamm McGhee
+1. others coming soon
 
 ```
 
