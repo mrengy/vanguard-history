@@ -35,3 +35,33 @@ function vanguard_history_pingback_header() {
 	}
 }
 add_action( 'wp_head', 'vanguard_history_pingback_header' );
+
+/**
+ * Adds the ordinal suffix to a placement, for example 1 becomes 1st.
+ *
+ * Anything other than a positive whole number is returned unchanged.
+ *
+ * @param mixed $placement Placement as entered in the custom field.
+ * @return string
+ */
+function vanguard_history_ordinal( $placement ) {
+	$placement = trim( (string) $placement );
+
+	if ( ! ctype_digit( $placement ) || 0 === (int) $placement ) {
+		return $placement;
+	}
+
+	// 11, 12 and 13 end in "th", unlike 1, 2 and 3.
+	$last_two = (int) $placement % 100;
+	if ( $last_two >= 11 && $last_two <= 13 ) {
+		return $placement . 'th';
+	}
+
+	$suffixes = array(
+		1 => 'st',
+		2 => 'nd',
+		3 => 'rd',
+	);
+
+	return $placement . ( $suffixes[ $last_two % 10 ] ?? 'th' );
+}
