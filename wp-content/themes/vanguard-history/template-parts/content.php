@@ -108,7 +108,7 @@
                         <?php the_field('final_score');?>
                     </span>
                     <span id="final-placement">
-                        (<?php the_field('final_placement');?>)
+                        (<?php echo esc_html(vanguard_history_ordinal(get_field('final_placement')));?>)
                     </span>
                 </div>
             </div>
