@@ -17,10 +17,13 @@ get_header();
             <?php
 			the_archive_title('<h1 class="entry-title">', '</h1>');
 			the_archive_description('<div class="entry-description">', '</div>');
+			$intro = get_theme_mod( 'year_stories_intro', vanguard_history_default_year_stories_intro() );
+			if ( '' !== trim( $intro ) ) :
 			?>
             <div class="archive-content">
-                <p>Explore firsthand accounts of past years, told by those who lived them.</p>
+                <?php echo wpautop( esc_html( $intro ) ); ?>
             </div>
+            <?php endif; ?>
         </header><!-- .page-header -->
     </div>
     <div class="content-section content-secondary">
