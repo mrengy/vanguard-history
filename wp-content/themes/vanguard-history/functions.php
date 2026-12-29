@@ -615,6 +615,51 @@ function my_attachment_fields_to_edit($form_fields)
 
 add_filter('attachment_fields_to_edit', 'my_attachment_fields_to_edit');
 
+// Use existing term slugs so the media modal can save through WordPress's taxonomy handler.
+function vanguard_history_attachment_copyright($fields, $post)
+{
+	if (!isset($fields['copyright'])) {
+		return $fields;
+	}
+
+	$terms = get_terms(['taxonomy' => 'copyright', 'hide_empty' => false]);
+	if (is_wp_error($terms) || empty($terms)) {
+		return $fields;
+	}
+
+	$current = $fields['copyright']['value'];
+	$options = ['' => __('No status', 'vanguard-history')];
+	foreach ($terms as $term) {
+		$options[$term->slug] = $term->name;
+	}
+
+	// Keep legacy assignments intact until an editor explicitly selects a single status.
+	if (!isset($options[$current])) {
+		$options = [$current => sprintf(__('Keep current statuses (%s)', 'vanguard-history'), $current)] + $options;
+	}
+
+	$html = sprintf(
+		'<fieldset %s><legend class="screen-reader-text">%s</legend>',
+		disabled(!current_user_can('edit_post', $post->ID), true, false),
+		esc_html($fields['copyright']['label'])
+	);
+	foreach ($options as $slug => $label) {
+		$html .= sprintf(
+			'<label><input type="radio" name="attachments[%d][copyright]" value="%s" %s> %s</label><br>',
+			$post->ID,
+			esc_attr($slug),
+			checked($current, $slug, false),
+			esc_html($label)
+		);
+	}
+
+	$fields['copyright']['input'] = 'html';
+	$fields['copyright']['html'] = $html . '</fieldset>';
+	return $fields;
+}
+
+add_filter('attachment_fields_to_edit', 'vanguard_history_attachment_copyright', 10, 2);
+
 function get_vhs_footer()
 {
 	echo '<div class="main-footer">';
